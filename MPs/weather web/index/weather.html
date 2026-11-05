@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../uiux/weather.css" />
+    <title>Weather Web App</title>
+  </head>
+  <body>
+    <div id="weather-container">
+      <h1>Weather App</h1>
+      <p id="welcome-message">
+        Welcome to the <span id="welcome-span">Weather</span> App!
+      </p>
+      <div id="input-container">
+        <input type="text" id="city-input" placeholder="Enter city name" />
+        <button id="get-weather-btn">Get Weather</button>
+      </div>
+      <div id="weather-result">
+        <p class="form-label" id="entered-name">
+          Entered city: <span id="city-name"></span>
+        </p>
+        <p class="form-label" id="temperature">
+          Temperature: <span id="temp-value"></span>°C
+        </p>
+        <p class="form-label" id="description">
+          Description: <span id="desc-value"></span>
+        </p>
+        <p class="form-label" id="humidity">
+          Humidity: <span id="humidity-value"></span>%
+        </p>
+        <p class="form-label" id="wind-speed">
+          Wind Speed: <span id="wind-value"></span> m/s
+        </p>
+        <p
+          class="form-label"
+          id="error-message"
+          style="color: red; display: none"
+        >
+          Error: <span id="error-value"></span>
+        </p>
+      </div>
+    </div>
+    <script src="../js/weather.js"></script>
+  </body>
+</html>
