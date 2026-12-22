@@ -1,9 +1,58 @@
 body {
+  position: relative;
+  min-height: 100vh;
   text-align: center;
   background-color: #011F3F;
 }
 
+.star-field {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  --star-color: #FEF2BF;
+}
+
+.star {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: var(--star-color);
+  clip-path: polygon(
+    41% 0, 59% 0, 59% 27%, 73% 27%, 73% 41%,
+    100% 41%, 100% 59%, 73% 59%, 73% 73%, 59% 73%,
+    59% 100%, 41% 100%, 41% 73%, 27% 73%, 27% 59%,
+    0 59%, 0 41%, 27% 41%, 27% 27%, 41% 27%
+  );
+  filter: drop-shadow(0 0 3px var(--star-color));
+  opacity: 0.6;
+  animation: float 5s ease-in-out infinite alternate,
+    twinkle 2.5s ease-in-out infinite;
+}
+
+.star-1 { left: 8%; top: 20%; --drift: 12px; animation-delay: -1s; }
+.star-2 { left: 20%; top: 72%; --drift: -10px; animation-delay: -2.4s; }
+.star-3 { left: 35%; top: 13%; --drift: 8px; animation-delay: -3.2s; }
+.star-4 { left: 68%; top: 18%; --drift: -12px; animation-delay: -1.7s; }
+.star-5 { left: 88%; top: 32%; --drift: 10px; animation-delay: -2.8s; }
+.star-6 { left: 78%; top: 78%; --drift: -8px; animation-delay: -0.6s; }
+.star-7 { left: 12%; top: 88%; --drift: 9px; animation-delay: -3.7s; }
+.star-8 { left: 91%; top: 86%; --drift: -11px; animation-delay: -1.3s; }
+
+@keyframes float {
+  from { transform: translate(0, 0) scale(0.8); }
+  to { transform: translate(var(--drift), -12px) scale(1.15); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.85; }
+}
+
 #level-title {
+  position: relative;
+  z-index: 1;
   font-family: 'Press Start 2P', cursive;
   font-size: 3rem;
   margin:  5%;
@@ -11,6 +60,8 @@ body {
 }
 
 .container {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 50%;
   margin: auto;
@@ -19,11 +70,16 @@ body {
 
 .btn {
   margin: 25px;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 200px;
   width: 200px;
   border: 10px solid black;
   border-radius: 20%;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 3rem;
+  transition: transform 120ms ease, box-shadow 120ms ease;
 }
 
 .game-over {
@@ -33,21 +89,38 @@ body {
 
 .red {
   background-color: red;
+  color: #8b0000;
 }
 
 .green {
   background-color: green;
+  color: #004b23;
 }
 
 .blue {
   background-color: blue;
+  color: #000080;
 }
 
 .yellow {
   background-color: yellow;
+  color: #665600;
 }
 
 .pressed {
-  box-shadow: 0 0 20px white;
-  background-color: grey;
+  background-image: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.22) 50%,
+    rgba(255, 255, 255, 0.22) 50%
+  );
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .btn {
+    animation: none;
+    transition: none;
+  }
 }
