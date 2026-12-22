@@ -1,5 +1,29 @@
+const buttonClassByKey = {
+  c: "c",
+  k: "k",
+  s: "s",
+  1: "t1",
+  2: "t2",
+  3: "t3",
+  4: "t4",
+};
+
+function animateButton(button) {
+  button.classList.add("pressed");
+  setTimeout(() => button.classList.remove("pressed"), 100);
+}
+
+function animateKey(key) {
+  const buttonClass = buttonClassByKey[key];
+  if (buttonClass) {
+    const button = document.querySelector(`.${buttonClass}`);
+    if (button) animateButton(button);
+  }
+}
+
 document.querySelectorAll(".drum").forEach((button) => {
   button.addEventListener("click", () => {
+    animateButton(button);
     const sound = new Audio();
     switch (button.innerHTML) {
       case "c":
@@ -29,7 +53,8 @@ document.querySelectorAll(".drum").forEach((button) => {
     sound.play();
   });
 });
-document.addEventListener("keydown", (event) => {
+document.addEventListener("keypress", (event) => {
+  animateKey(event.key.toLowerCase());
   const sound = new Audio();
   switch (event.key) {
     case "c":
